@@ -1,176 +1,242 @@
 
 (() => {
-  const search = document.getElementById('search');
-  const filter = document.getElementById('filter');
-  const cards = [...document.querySelectorAll('.project')];
-  const none = document.getElementById('none');
+  'use strict';
 
-  // Project search and category filter
-  function applyFilters() {
-    const q = search.value.toLowerCase().trim();
-    const cat = filter.value;
-    let count = 0;
+  // ==========================================
+  // 1. PROJECT SEARCH AND CATEGORY FILTER
+  // ==========================================
+  const projectSearch = document.getElementById('search');
+  const projectFilter = document.getElementById('filter');
+  const projectCards = [...document.querySelectorAll('#cards .project')];
+  const noProjectsMessage = document.getElementById('none');
 
-    cards.forEach(card => {
-      const matches =
-        (cat === 'All' || card.dataset.category === cat) &&
-        card.innerText.toLowerCase().includes(q);
+  function applyProjectFilters() {
+    const query = projectSearch
+      ? projectSearch.value.toLowerCase().trim()
+      : '';
 
-      card.hidden = !matches;
-      if (matches) count++;
+    const category = projectFilter ? projectFilter.value : 'All';
+    let visibleCount = 0;
+
+    projectCards.forEach(card => {
+      const matchesCategory =
+        category === 'All' || card.dataset.category === category;
+
+      const matchesSearch =
+        card.innerText.toLowerCase().includes(query);
+
+      const visible = matchesCategory && matchesSearch;
+      card.hidden = !visible;
+
+      if (visible) visibleCount++;
     });
 
-    if (none) none.hidden = count !== 0;
+    if (noProjectsMessage) {
+      noProjectsMessage.hidden = visibleCount !== 0;
+    }
   }
 
-  if (search && filter) {
-    search.addEventListener('input', applyFilters);
-    filter.addEventListener('change', applyFilters);
+  if (projectSearch) {
+    projectSearch.addEventListener('input', applyProjectFilters);
   }
 
-  // Mobile navigation
-  const menu = document.getElementById('menu');
-  const navlinks = document.getElementById('navlinks');
+  if (projectFilter) {
+    projectFilter.addEventListener('change', applyProjectFilters);
+  }
 
-  if (menu && navlinks) {
-    menu.addEventListener('click', () => {
-      navlinks.classList.toggle('open');
+
+  // ==========================================
+  // 2. MOBILE NAVIGATION
+  // ==========================================
+  const menuButton = document.getElementById('menu');
+  const navigationLinks = document.getElementById('navlinks');
+
+  if (menuButton && navigationLinks) {
+    menuButton.addEventListener('click', () => {
+      navigationLinks.classList.toggle('open');
     });
 
-    navlinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        navlinks.classList.remove('open');
+    navigationLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navigationLinks.classList.remove('open');
       });
     });
   }
 
-  // Demo publishing form
+
+  // ==========================================
+  // 3. DEMO PUBLISHING FORM
+  // ==========================================
   const demoForm = document.getElementById('demoForm');
 
   if (demoForm) {
-    demoForm.addEventListener('submit', e => {
-      e.preventDefault();
+    demoForm.addEventListener('submit', event => {
+      event.preventDefault();
+
       const message = document.getElementById('formMessage');
 
       if (message) {
         message.textContent =
-          'Preview only: your details were not uploaded or saved.\n' +
+          'Preview only: your details were not uploaded or saved. ' +
           'Online publishing will activate after backend and moderation setup.';
       }
     });
   }
 
-  // Scroll reveal animations
-  const targets = document.querySelectorAll(
+
+  // ==========================================
+  // 4. SCROLL REVEAL ANIMATIONS
+  // ==========================================
+  const revealTargets = document.querySelectorAll(
     '.section, .zones article, .manifesto-inner, .founder'
   );
 
-  targets.forEach(x => x.classList.add('reveal'));
+  revealTargets.forEach(element => {
+    element.classList.add('reveal');
+  });
 
   if (
     'IntersectionObserver' in window &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   ) {
-    const io = new IntersectionObserver(entries => {
+    const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          io.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12 });
 
-    targets.forEach(x => io.observe(x));
+    revealTargets.forEach(element => {
+      revealObserver.observe(element);
+    });
   } else {
-    targets.forEach(x => x.classList.add('visible'));
-  }
-
-  // Academy assembly animation
-  const buildPlay = document.getElementById('buildPlay');
-
-  if (buildPlay) {
-    buildPlay.addEventListener('click', () => {
-      const parts = [...document.querySelectorAll('.build-part')];
-      const status = document.getElementById('buildStatus');
-
-      parts.forEach(p => p.classList.remove('on'));
-
-      let i = 0;
-      buildPlay.disabled = true;
-
-      const reveal = () => {
-        if (i < parts.length) {
-          parts[i].classList.add('on');
-
-          if (status) {
-            status.textContent = 'Step ' + (i + 1) + ' of ' + parts.length;
-          }
-
-          i++;
-          setTimeout(reveal, 650);
-        } else {
-          if (status) status.textContent = 'Concept animation complete';
-          buildPlay.disabled = false;
-        }
-      };
-
-      reveal();
+    revealTargets.forEach(element => {
+      element.classList.add('visible');
     });
   }
 
-  // Academy lessons
+
+  // ==========================================
+  // 5. ACADEMY ASSEMBLY ANIMATION
+  // ==========================================
+  const buildPlayButton = document.getElementById('buildPlay');
+
+  if (buildPlayButton) {
+    buildPlayButton.addEventListener('click', () => {
+      const buildParts = [...document.querySelectorAll('.build-part')];
+      const buildStatus = document.getElementById('buildStatus');
+
+      buildParts.forEach(part => {
+        part.classList.remove('on');
+      });
+
+      let index = 0;
+      buildPlayButton.disabled = true;
+
+      function revealNextPart() {
+        if (index < buildParts.length) {
+          buildParts[index].classList.add('on');
+
+          if (buildStatus) {
+            buildStatus.textContent =
+              'Step ' + (index + 1) + ' of ' + buildParts.length;
+          }
+
+          index++;
+          setTimeout(revealNextPart, 650);
+        } else {
+          if (buildStatus) {
+            buildStatus.textContent = 'Concept animation complete';
+          }
+
+          buildPlayButton.disabled = false;
+        }
+      }
+
+      revealNextPart();
+    });
+  }
+
+
+  // ==========================================
+  // 6. ACADEMY LESSONS
+  // ==========================================
   const lessonText = {
     electricity:
       'Electricity is the movement of electric charge. A simple circuit needs a complete path and a suitable power source.',
+
     arduino:
       'Arduino is an open-source electronics platform. A microcontroller board runs a sketch and interacts with connected components.',
+
     sensors:
       'Sensors detect things such as distance, light, temperature or movement and provide information to a project.',
+
     safety:
-      'Learn component names and circuit concepts first.\nFor real workshop activities, follow the equipment guidance and work with a knowledgeable adult.'
+      'Learn component names and circuit concepts first. For real workshop activities, follow the equipment guidance and work with a knowledgeable adult.'
   };
 
   document.querySelectorAll('[data-lesson]').forEach(button => {
     button.addEventListener('click', () => {
       const output = document.getElementById('lessonOutput');
+
       if (output) {
-        output.textContent = lessonText[button.dataset.lesson] ||
-          'Lesson not available yet.';
+        output.textContent =
+          lessonText[button.dataset.lesson] || 'Lesson not available yet.';
       }
     });
   });
 
-  // Component library search
+
+  // ==========================================
+  // 7. COMPONENT LIBRARY SEARCH
+  // ==========================================
   const componentSearch = document.getElementById('componentSearch');
 
   if (componentSearch) {
     componentSearch.addEventListener('input', () => {
-      const q = componentSearch.value.toLowerCase();
+      const query = componentSearch.value.toLowerCase().trim();
 
       document.querySelectorAll('#componentGrid article').forEach(article => {
-        article.hidden = !article.innerText.toLowerCase().includes(q);
+        const matches = article.innerText.toLowerCase().includes(query);
+
+        // Inline display ensures filtering works even if CSS overrides
+        // the browser's default hidden styling.
+        article.style.display = matches ? '' : 'none';
       });
     });
   }
 
-  // HUB-BOT offline knowledge base
+
+  // ==========================================
+  // 8. HUB-BOT OFFLINE KNOWLEDGE BASE
+  // ==========================================
   const botAnswers = [
     [/resistor|resistance/i,
-      'A resistor limits current in a circuit. It is commonly used with an LED to help keep the current within a suitable range.'],
+      'A resistor limits current in a circuit. It is commonly used with an LED to help keep current within a suitable range.'],
+
     [/capacitor/i,
-      'A capacitor stores and releases electrical energy. You may see it used for filtering, smoothing and timing.'],
+      'A capacitor stores and releases electrical energy. It is used for filtering, smoothing and timing.'],
+
     [/led|light emitting/i,
       'An LED is a light-emitting diode. It is used as an indicator, in displays and in lighting projects.'],
+
     [/arduino|uno/i,
-      'Arduino is a beginner-friendly electronics platform.\nYou write a sketch that tells its microcontroller how to respond to inputs and control outputs.'],
+      'Arduino is a beginner-friendly electronics platform. You write a sketch that tells its microcontroller how to respond to inputs and control outputs.'],
+
     [/esp32/i,
       'ESP32 is a microcontroller family with wireless features on many boards. It is popular for connected projects and sensors.'],
+
     [/sensor|ultrasonic/i,
       'A sensor detects a physical condition such as distance, light or temperature and gives a signal a controller can use.'],
+
     [/motor driver|l298|l293/i,
-      'A motor driver is an interface between a controller and a motor.\nIt helps the controller manage motor operation.'],
+      'A motor driver is an interface between a controller and a motor. It helps the controller manage motor operation.'],
+
     [/solder/i,
-      'Soldering joins electronic parts using a filler metal. This site teaches concepts and safety awareness only; real workshop work needs suitable adult supervision.'],
+      'Soldering joins electronic parts using a filler metal. Real workshop work needs suitable adult supervision.'],
+
     [/robot/i,
       'A robot combines a controller, inputs such as sensors, and outputs such as motors. Start by understanding each block and its job.']
   ];
@@ -178,135 +244,405 @@
   const botForm = document.getElementById('botForm');
 
   if (botForm) {
-    botForm.addEventListener('submit', e => {
-      e.preventDefault();
+    botForm.addEventListener('submit', event => {
+      event.preventDefault();
 
-      const question = document.getElementById('botQuestion');
+      const questionInput = document.getElementById('botQuestion');
       const chat = document.getElementById('botChat');
 
-      if (!question || !chat) return;
+      if (!questionInput || !chat) return;
 
-      const q = question.value.trim();
-      if (!q) return;
+      const question = questionInput.value.trim();
+      if (!question) return;
 
-      const match = botAnswers.find(([regex]) => regex.test(q));
+      const match = botAnswers.find(([regex]) => regex.test(question));
 
       const answer = match
         ? match[1]
-        : 'I do not have a lesson for that exact question yet.\n' +
-          'Try asking about Arduino, ESP32, resistor, capacitor, LED, sensors, motor drivers or soldering concepts.';
+        : 'I do not have a lesson for that exact question yet. Try asking about Arduino, ESP32, resistor, capacitor, LED, sensors, motor drivers or soldering concepts.';
 
-      const p = document.createElement('p');
-      p.className = 'bot-answer';
+      const paragraph = document.createElement('p');
+      paragraph.className = 'bot-answer';
 
-      const b = document.createElement('b');
-      b.textContent = 'HUB-BOT: ';
+      const label = document.createElement('b');
+      label.textContent = 'HUB-BOT: ';
 
-      p.append(b, document.createTextNode(answer));
-      chat.append(p);
+      paragraph.append(label, document.createTextNode(answer));
+      chat.append(paragraph);
 
-      question.value = '';
-      p.scrollIntoView({ block: 'nearest' });
+      questionInput.value = '';
+      paragraph.scrollIntoView({ block: 'nearest' });
     });
   }
 
-  // Project library count
-  const projectCount = document.querySelectorAll('#cards .project').length;
-  const pc = document.getElementById('projectCount');
 
-  if (pc) pc.textContent = String(projectCount).padStart(2, '0');
+  // ==========================================
+  // 9. PROJECT LIBRARY COUNT
+  // ==========================================
+  const projectCount = projectCards.length;
+  const projectCountElement = document.getElementById('projectCount');
 
-  // Personal learning timer
-  let seconds = Number(localStorage.getItem('phn-study-seconds') || 0);
-  let running = false;
+  if (projectCountElement) {
+    projectCountElement.textContent =
+      String(projectCount).padStart(2, '0');
+  }
+
+
+  // ==========================================
+  // 10. PERSONAL LEARNING TIMER
+  // ==========================================
+  const STORAGE_TIMER = 'phn-study-seconds';
+
+  function getSavedSeconds() {
+    try {
+      return Math.max(0, Number(localStorage.getItem(STORAGE_TIMER)) || 0);
+    } catch (error) {
+      return 0;
+    }
+  }
+
+  function saveSeconds(value) {
+    try {
+      localStorage.setItem(STORAGE_TIMER, String(value));
+    } catch (error) {
+      // Timer continues for this page session if storage is unavailable.
+    }
+  }
+
+  let seconds = getSavedSeconds();
+  let timerRunning = false;
   let timerHandle = null;
   let lastTick = 0;
 
-  const timeEl = document.getElementById('studyTime');
-  const stateEl = document.getElementById('timerState');
+  const timeElement = document.getElementById('studyTime');
+  const timerState = document.getElementById('timerState');
 
   function drawTime() {
-    if (!timeEl) return;
+    if (!timeElement) return;
 
-    timeEl.textContent =
-      String(Math.floor(seconds / 3600)).padStart(2, '0') + ':' +
-      String(Math.floor(seconds / 60) % 60).padStart(2, '0') + ':' +
-      String(seconds % 60).padStart(2, '0');
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor(seconds / 60) % 60;
+    const remainingSeconds = seconds % 60;
+
+    timeElement.textContent =
+      String(hours).padStart(2, '0') + ':' +
+      String(minutes).padStart(2, '0') + ':' +
+      String(remainingSeconds).padStart(2, '0');
   }
 
   drawTime();
 
-  const startBtn = document.getElementById('timerStart');
-  const stopBtn = document.getElementById('timerStop');
-  const resetBtn = document.getElementById('timerReset');
+  const startButton = document.getElementById('timerStart');
+  const stopButton = document.getElementById('timerStop');
+  const resetButton = document.getElementById('timerReset');
 
-  if (startBtn) {
-    startBtn.addEventListener('click', () => {
-      if (running) return;
+  if (startButton) {
+    startButton.addEventListener('click', () => {
+      if (timerRunning) return;
 
-      running = true;
+      timerRunning = true;
       lastTick = Date.now();
 
-      if (stateEl) {
-        stateEl.textContent = 'Timer running — only while this page is open';
+      if (timerState) {
+        timerState.textContent =
+          'Timer running — only while this page is open';
       }
 
-      const tick = () => {
-        if (!running) return;
+      function tick() {
+        if (!timerRunning) return;
 
         const now = Date.now();
         seconds += Math.floor((now - lastTick) / 1000);
         lastTick = now;
 
-        localStorage.setItem('phn-study-seconds', String(seconds));
+        saveSeconds(seconds);
         drawTime();
 
         timerHandle = setTimeout(tick, 1000);
-      };
+      }
 
       tick();
     });
   }
 
-  if (stopBtn) {
-    stopBtn.addEventListener('click', () => {
-      running = false;
+  if (stopButton) {
+    stopButton.addEventListener('click', () => {
+      timerRunning = false;
       clearTimeout(timerHandle);
-      localStorage.setItem('phn-study-seconds', String(seconds));
-      if (stateEl) stateEl.textContent = 'Timer stopped';
+      saveSeconds(seconds);
+
+      if (timerState) {
+        timerState.textContent = 'Timer stopped';
+      }
     });
   }
 
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      running = false;
+  if (resetButton) {
+    resetButton.addEventListener('click', () => {
+      timerRunning = false;
       clearTimeout(timerHandle);
-      seconds = 0;
 
-      localStorage.setItem('phn-study-seconds', '0');
+      seconds = 0;
+      saveSeconds(seconds);
       drawTime();
 
-      if (stateEl) stateEl.textContent = 'Timer reset';
+      if (timerState) {
+        timerState.textContent = 'Timer reset';
+      }
     });
   }
 
-  // Personal project counter
-  let mine = Number(localStorage.getItem('phn-my-projects') || 0);
-  const mineEl = document.getElementById('myProjectCount');
 
-  if (mineEl) mineEl.textContent = String(mine);
+  // ==========================================
+  // 11. PERSONAL PROJECT COUNTER
+  // ==========================================
+  const STORAGE_PROJECTS = 'phn-my-projects';
 
-  const addMine = document.getElementById('addMyProject');
+  function getSavedProjects() {
+    try {
+      return Math.max(0, Number(localStorage.getItem(STORAGE_PROJECTS)) || 0);
+    } catch (error) {
+      return 0;
+    }
+  }
 
-  if (addMine) {
-    addMine.addEventListener('click', () => {
-      mine++;
-      localStorage.setItem('phn-my-projects', String(mine));
-/* ProjectHUB-N Component Search Fix */
-.component-grid article[hidden] {
-  display: none !important;
-}
-      if (mineEl) mineEl.textContent = String(mine);
+  let myProjects = getSavedProjects();
+
+  const myProjectCount = document.getElementById('myProjectCount');
+  const addMyProjectButton = document.getElementById('addMyProject');
+
+  if (myProjectCount) {
+    myProjectCount.textContent = String(myProjects);
+  }
+
+  if (addMyProjectButton) {
+    addMyProjectButton.addEventListener('click', () => {
+      myProjects++;
+
+      try {
+        localStorage.setItem(STORAGE_PROJECTS, String(myProjects));
+      } catch (error) {
+        // Counter still updates for this page session.
+      }
+
+      if (myProjectCount) {
+        myProjectCount.textContent = String(myProjects);
+      }
     });
   }
+
+
+  // ==========================================
+  // 12. PROJECT DETAILS POPUP
+  // ==========================================
+
+  // Add popup styling from JavaScript so no separate CSS
+  // paste is required for this feature.
+  const detailsStyle = document.createElement('style');
+
+  detailsStyle.textContent = `
+    .project-details-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 16px;
+      border: 1px solid currentColor;
+      border-radius: 8px;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .project-details-btn:hover {
+      opacity: 0.8;
+    }
+
+    .project-details-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.78);
+    }
+
+    .project-details-overlay.open {
+      display: grid;
+    }
+
+    .project-details-panel {
+      width: min(100%, 540px);
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 26px;
+      border-radius: 16px;
+      background: #101b25;
+      color: #ffffff;
+      border: 1px solid #526575;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .project-details-panel h2 {
+      margin: 12px 0 16px;
+    }
+
+    .project-details-panel h3 {
+      margin: 20px 0 8px;
+    }
+
+    .project-details-panel p {
+      line-height: 1.7;
+      margin: 12px 0;
+    }
+
+    .project-details-panel a {
+      display: inline-block;
+      margin-top: 18px;
+      color: #8de0bd;
+      font-weight: 600;
+    }
+
+    .project-details-close {
+      float: right;
+      cursor: pointer;
+      padding: 8px 12px;
+      border: 1px solid #526575;
+      border-radius: 7px;
+      background: transparent;
+      color: #ffffff;
+    }
+  `;
+
+  document.head.append(detailsStyle);
+
+
+  // Create popup
+  const detailsOverlay = document.createElement('div');
+
+  detailsOverlay.className = 'project-details-overlay';
+
+  detailsOverlay.innerHTML = `
+    <div class="project-details-panel"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="projectDetailTitle">
+
+      <button class="project-details-close" type="button">
+        ✕ Close
+      </button>
+
+      <h2 id="projectDetailTitle">Project Details</h2>
+
+      <p id="projectDetailCategory"></p>
+
+      <h3>About this project</h3>
+      <p id="projectDetailDescription"></p>
+
+      <h3>Project guide</h3>
+      <p>
+        Open the project PDF guide for its available build instructions
+        and learning material.
+      </p>
+
+      <a id="projectDetailPDF" href="#" target="_blank" rel="noopener">
+        Open Project PDF ↗
+      </a>
+    </div>
+  `;
+
+  document.body.append(detailsOverlay);
+
+  const detailsTitle = detailsOverlay.querySelector('#projectDetailTitle');
+  const detailsCategory = detailsOverlay.querySelector('#projectDetailCategory');
+  const detailsDescription = detailsOverlay.querySelector('#projectDetailDescription');
+  const detailsPDF = detailsOverlay.querySelector('#projectDetailPDF');
+  const detailsClose = detailsOverlay.querySelector('.project-details-close');
+
+  let previouslyFocusedElement = null;
+
+  function closeProjectDetails() {
+    detailsOverlay.classList.remove('open');
+
+    if (previouslyFocusedElement) {
+      previouslyFocusedElement.focus();
+    }
+  }
+
+  function openProjectDetails(card, button) {
+    const title = card.querySelector('.project-info h3');
+    const description = card.querySelector('.project-info p');
+    const pdfLink = card.querySelector('a[download], a[href$=".pdf"]');
+
+    detailsTitle.textContent = title
+      ? title.textContent.trim()
+      : 'Project Details';
+
+    detailsDescription.textContent = description
+      ? description.textContent.trim()
+      : 'Project information is not available yet.';
+
+    const category = card.dataset.category || 'Project';
+    const meta = card.querySelector('.meta');
+
+    detailsCategory.textContent = meta
+      ? category + ' · ' + meta.textContent.trim()
+      : category;
+
+    if (pdfLink) {
+      detailsPDF.href = pdfLink.getAttribute('href');
+      detailsPDF.style.display = 'inline-block';
+    } else {
+      detailsPDF.removeAttribute('href');
+      detailsPDF.style.display = 'none';
+    }
+
+    previouslyFocusedElement = button;
+    detailsOverlay.classList.add('open');
+    detailsClose.focus();
+  }
+
+  detailsClose.addEventListener('click', closeProjectDetails);
+
+  detailsOverlay.addEventListener('click', event => {
+    if (event.target === detailsOverlay) {
+      closeProjectDetails();
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && detailsOverlay.classList.contains('open')) {
+      closeProjectDetails();
+    }
+  });
+
+
+  // Add a View Details button to every project card
+  projectCards.forEach(card => {
+    const projectInfo = card.querySelector('.project-info');
+
+    if (!projectInfo) return;
+
+    // Prevent duplicate buttons if the script is initialized again.
+    if (projectInfo.querySelector('.project-details-btn')) return;
+
+    const detailsButton = document.createElement('button');
+
+    detailsButton.type = 'button';
+    detailsButton.className = 'project-details-btn';
+    detailsButton.textContent = 'View Details →';
+
+    detailsButton.addEventListener('click', () => {
+      openProjectDetails(card, detailsButton);
+    });
+
+    const downloadLink = projectInfo.querySelector('a[download]');
+
+    if (downloadLink) {
+      downloadLink.before(detailsButton);
+    } else {
+      projectInfo.append(detailsButton);
+    }
+  });
+
 })();
