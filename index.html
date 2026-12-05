@@ -28,7 +28,191 @@
 </div><p class="no-results" id="none" hidden>No builds found. Try another search.</p></section>
 <section class="zones" id="zones"><div class="section"><div class="eyebrow">FIND YOUR CREW</div><div class="section-top"><h2>Every age.<br><em>Every kind of maker.</em></h2><p>Pick a zone that matches your experience. Learn at your pace, stay curious and build safely.</p></div><div class="zone-grid"><article><span>08—12</span><div>🧩</div><h3>Tiny Tinkerers</h3><p>First experiments, simple circuits and playful discovery.</p></article><article><span>13—15</span><div>⚡</div><h3>Circuit Ninjas</h3><p>Arduino basics, sensors, LEDs and clever mini builds.</p></article><article><span>16—18</span><div>🤖</div><h3>Robo Rebels</h3><p>Robotics, ESP32, coding and bigger prototypes.</p></article><article><span>18+</span><div>🚀</div><h3>Desi Innovators</h3><p>Advanced builds, experiments and community collaboration.</p></article></div><p class="safety-note">Age zones are learning guides, not identity checks. Younger makers should build with an adult's guidance where needed.</p></div></section>
 <section class="manifesto"><div class="manifesto-inner"><div class="eyebrow">THE PROJECTHUB-N SPIRIT</div><h2>Jugaad is the spark.<br><em>Engineering is the journey.</em></h2><p>From a tiny room in India to ideas that can travel anywhere. No gatekeeping. No show-off. Just learn, build, test, improve and share.</p><div class="manifesto-stamp">MADE WITH<br><b>INDIAN</b><br>INGENUITY ✳</div></div></section>
-<section class="section community" id="community"><div class="section-top"><div><div class="eyebrow">COMMUNITY • COMING TO LIFE</div><h2>Welcome to<br><em>Inventor Darbar.</em></h2></div><p>A place where makers can present their work, explain how it works and help others learn from the process.</p></div><div class="community-grid"><div class="community-feature"><span class="feature-icon">✳</span><h3>Show-Build, not show-off.</h3><p>Publish your project story with components, wiring, code, photos and a clear build guide.</p><a class="btn primary" href="#publish">Prepare a project <b>↗</b></a></div><div class="community-list"><div><b>01</b><span><strong>Maker profiles</strong><small>Your builds, your learning journey</small></span>↗</div><div><b>02</b><span><strong>Project pages</strong><small>Parts, pins, code and instructions</small></span>↗</div><div><b>03</b><span><strong>Community review</strong><small>Uploads reviewed before public listing</small></span>↗</div><div><b>04</b><span><strong>Report & moderation</strong><small>Safer sharing for every maker</small></span>↗</div></div></div><p class="demo-warning">Preview note: account creation, file uploads, public profiles and moderator approval need a secure backend. This preview does not collect or publish user data.</p></section>
+
+<style>
+#community .darbar-intro{max-width:760px;margin:12px 0 28px;color:var(--muted)}
+#community .darbar-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:25px 0}
+#community .darbar-tab{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;text-align:left;color:inherit;cursor:pointer;transition:.2s}
+#community .darbar-tab:hover,#community .darbar-tab.active{border-color:var(--accent);transform:translateY(-3px)}
+#community .darbar-tab strong{display:block;margin:8px 0}
+#community .darbar-tab small{color:var(--muted)}
+#community .darbar-panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:16px}
+#community .darbar-panel.active{display:block}
+#community .darbar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+#community .darbar-card{padding:17px;border:1px solid var(--line);border-radius:13px;background:var(--surface,transparent)}
+#community .darbar-card h4{margin:8px 0}
+#community .darbar-card p,#community .darbar-panel p{color:var(--muted);line-height:1.65}
+#community .darbar-action{border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:transparent;color:inherit;cursor:pointer;margin:5px 5px 5px 0}
+#community .darbar-action:hover{border-color:var(--accent)}
+#community .darbar-answer{padding:13px;border-radius:10px;background:var(--surface,rgba(128,128,128,.08));margin-top:12px}
+#community .darbar-note{font-size:12px;color:var(--muted);margin-top:18px}
+@media(max-width:650px){#community .darbar-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#community .darbar-panel{padding:16px}}
+</style>
+
+<section class="section community" id="community">
+  <div class="section-top">
+    <div>
+      <div class="eyebrow">THE MAKER COMMUNITY</div>
+      <h2>Welcome to<br><em>Inventor Darbar.</em></h2>
+    </div>
+    <p>A place to learn, understand, document and explore the world of electronics, Arduino and robotics.</p>
+  </div>
+
+  <p class="darbar-intro">Darbar mein sirf projects nahi dikhaye jaate. Yahan hum samajhte hain ki circuits kaise kaam karte hain, mistakes kyun hoti hain aur ideas ko better kaise banaya jaata hai.</p>
+
+  <div class="darbar-tabs">
+    <button class="darbar-tab active" data-darbar-tab="knowledge">
+      <span>🧠</span><strong>Knowledge Hub</strong><small>Concepts aur explanations</small>
+    </button>
+    <button class="darbar-tab" data-darbar-tab="projects">
+      <span>🔧</span><strong>Build Showcase</strong><small>Project ideas aur guides</small>
+    </button>
+    <button class="darbar-tab" data-darbar-tab="makers">
+      <span>👨‍🔬</span><strong>Maker Corner</strong><small>Learning aur documentation</small>
+    </button>
+    <button class="darbar-tab" data-darbar-tab="challenge">
+      <span>🏆</span><strong>Challenge Zone</strong><small>Test your knowledge</small>
+    </button>
+  </div>
+
+  <div class="darbar-panel active" data-darbar-panel="knowledge">
+    <div class="eyebrow">LEARN THE FUNDAMENTALS</div>
+    <h3>Knowledge Hub</h3>
+    <p>Choose a topic to understand the science behind your builds.</p>
+    <div class="darbar-grid">
+      <article class="darbar-card">
+        <span>⚡ ELECTRICITY</span><h4>Voltage, Current & Resistance</h4>
+        <p>Understand the three basic ideas behind an electrical circuit.</p>
+        <button class="darbar-action" data-topic="electricity">Learn more →</button>
+      </article>
+      <article class="darbar-card">
+        <span>💡 ELECTRONICS</span><h4>How LEDs work</h4>
+        <p>Learn about polarity, current limiting and light emission.</p>
+        <button class="darbar-action" data-topic="led">Learn more →</button>
+      </article>
+      <article class="darbar-card">
+        <span>📡 SENSORS</span><h4>How sensors detect things</h4>
+        <p>Explore how a sensor turns a physical change into a signal.</p>
+        <button class="darbar-action" data-topic="sensors">Learn more →</button>
+      </article>
+      <article class="darbar-card">
+        <span>🤖 ROBOTICS</span><h4>Motors & motor drivers</h4>
+        <p>Understand why controllers use motor-driver circuits.</p>
+        <button class="darbar-action" data-topic="motors">Learn more →</button>
+      </article>
+      <article class="darbar-card">
+        <span>⌨️ PROGRAMMING</span><h4>Digital vs Analog</h4>
+        <p>Discover the difference between digital signals and analog readings.</p>
+        <button class="darbar-action" data-topic="signals">Learn more →</button>
+      </article>
+      <article class="darbar-card">
+        <span>🛠️ TROUBLESHOOTING</span><h4>Debugging a circuit</h4>
+        <p>Learn a systematic way to investigate a circuit that does not work.</p>
+        <button class="darbar-action" data-topic="debug">Learn more →</button>
+      </article>
+    </div>
+    <div class="darbar-answer" id="darbarKnowledgeOutput" aria-live="polite">Select any topic above. Its explanation will appear here.</div>
+  </div>
+
+  <div class="darbar-panel" data-darbar-panel="projects">
+    <div class="eyebrow">FROM IDEA TO WORKING BUILD</div>
+    <h3>Build Showcase</h3>
+    <p>Explore beginner-friendly builds already available in the Project Library.</p>
+    <div class="darbar-grid">
+      <article class="darbar-card"><span>01 · ARDUINO</span><h4>LED Blink Starter</h4><p>Learn digital output and basic LED circuits.</p><a class="darbar-action" href="#discover">Explore project →</a></article>
+      <article class="darbar-card"><span>02 · SENSORS</span><h4>Distance Meter</h4><p>Understand ultrasonic distance measurement.</p><a class="darbar-action" href="#discover">Explore project →</a></article>
+      <article class="darbar-card"><span>03 · ESP32</span><h4>Web LED Control</h4><p>Explore a simple local network control project.</p><a class="darbar-action" href="#discover">Explore project →</a></article>
+      <article class="darbar-card"><span>04 · ROBOTICS</span><h4>Motor Starter</h4><p>Learn the basics of motor-driver circuits.</p><a class="darbar-action" href="#discover">Explore project →</a></article>
+    </div>
+    <p class="darbar-note">These links open the main Build Library, where the project guides are available.</p>
+  </div>
+
+  <div class="darbar-panel" data-darbar-panel="makers">
+    <div class="eyebrow">THINK · DOCUMENT · IMPROVE</div>
+    <h3>Maker Corner</h3>
+    <p>A good maker documents the process, not just the final result.</p>
+    <div class="darbar-grid">
+      <article class="darbar-card"><h4>📝 Document your build</h4><p>Write down the project goal, components, wiring, code and what you learned.</p></article>
+      <article class="darbar-card"><h4>🔍 Explain the science</h4><p>Describe why the circuit works and what each important component does.</p></article>
+      <article class="darbar-card"><h4>🧪 Record experiments</h4><p>Compare what you expected with what actually happened during testing.</p></article>
+      <article class="darbar-card"><h4>🔄 Improve your design</h4><p>Identify limitations and describe what you would improve next time.</p></article>
+    </div>
+    <h4>Want to prepare your own project story?</h4>
+    <a class="darbar-action" href="#publish">Prepare a project →</a>
+    <p class="darbar-note">The current project form is a local demo. It does not publish projects to a public community.</p>
+  </div>
+
+  <div class="darbar-panel" data-darbar-panel="challenge">
+    <div class="eyebrow">QUICK KNOWLEDGE CHECK</div>
+    <h3>Challenge Zone</h3>
+    <p>Try these questions and check your understanding.</p>
+    <div class="darbar-card">
+      <h4>1. Why is a resistor commonly used with a basic LED circuit?</h4>
+      <button class="darbar-action" data-answer="wrong" data-question="q1">To increase the LED's size</button>
+      <button class="darbar-action" data-answer="correct" data-question="q1">To limit current</button>
+      <button class="darbar-action" data-answer="wrong" data-question="q1">To store a program</button>
+      <div class="darbar-answer" id="q1-result" aria-live="polite">Choose an answer.</div>
+    </div>
+    <div class="darbar-card">
+      <h4>2. Which component helps a microcontroller control a motor?</h4>
+      <button class="darbar-action" data-answer="wrong" data-question="q2">A plain LED</button>
+      <button class="darbar-action" data-answer="wrong" data-question="q2">A resistor alone</button>
+      <button class="darbar-action" data-answer="correct" data-question="q2">A motor driver</button>
+      <div class="darbar-answer" id="q2-result" aria-live="polite">Choose an answer.</div>
+    </div>
+    <div class="darbar-card">
+      <h4>3. What does a sensor do?</h4>
+      <button class="darbar-action" data-answer="correct" data-question="q3">Detects a change in its environment</button>
+      <button class="darbar-action" data-answer="wrong" data-question="q3">Always produces sound</button>
+      <button class="darbar-action" data-answer="wrong" data-question="q3">Stores mechanical energy</button>
+      <div class="darbar-answer" id="q3-result" aria-live="polite">Choose an answer.</div>
+    </div>
+  </div>
+
+  <p class="demo-warning">Learning content and quizzes work in your browser. Public maker accounts, real uploads, comments and community publishing need a secure backend and moderation.</p>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById("community");
+  if (!root || root.dataset.darbarReady) return;
+  root.dataset.darbarReady = "true";
+
+  const topics = {
+    electricity: "<b>Voltage (V):</b> electrical potential difference. <b>Current (A):</b> flow of electric charge. <b>Resistance (Ω):</b> opposition to current. Ohm's law: V = I × R.",
+    led: "An LED is a light-emitting diode. It has polarity, so its terminals matter. A suitable series resistor is commonly used to limit current and protect the LED.",
+    sensors: "A sensor detects a physical condition such as distance, light, temperature or motion. It converts that information into an electrical signal a controller can read.",
+    motors: "A microcontroller pin is not designed to power most motors directly. A motor driver provides a suitable interface between the controller and motor power circuit.",
+    signals: "A digital signal uses distinct states such as HIGH and LOW. An analog input represents a range of measured values. PWM is a technique that can control average power using pulses.",
+    debug: "Start with the circuit diagram. Check power and ground, inspect connections, confirm pin numbers, test one section at a time and read error messages. Never work on a powered circuit when changing wiring."
+  };
+
+  root.addEventListener("click", event => {
+    const tab = event.target.closest("[data-darbar-tab]");
+    if (tab) {
+      const name = tab.dataset.darbarTab;
+      root.querySelectorAll("[data-darbar-tab]").forEach(b => b.classList.toggle("active", b === tab));
+      root.querySelectorAll("[data-darbar-panel]").forEach(p => p.classList.toggle("active", p.dataset.darbarPanel === name));
+      return;
+    }
+
+    const topic = event.target.closest("[data-topic]");
+    if (topic) {
+      root.querySelector("#darbarKnowledgeOutput").innerHTML = topics[topic.dataset.topic] || "Topic not found.";
+      return;
+    }
+
+    const answer = event.target.closest("[data-question]");
+    if (answer) {
+      const result = root.querySelector("#" + answer.dataset.question + "-result");
+      result.textContent = answer.dataset.answer === "correct"
+        ? "Correct! Well done. You understood the concept."
+        : "Not quite. Try again and think about the purpose of the component.";
+    }
+  });
+})();
+</script>
+
 <section class="publish" id="publish"><div class="section publish-inner"><div><div class="eyebrow">YOUR BUILD DESERVES A STORY</div><h2>Made something?<br><em>Bring it to the Darbar.</em></h2><p>Here's the project information the future publishing flow will ask for. This demo form stays in your browser and does not upload anything.</p><div class="publish-points"><span>✓ Project details & age zone</span><span>✓ Components & pin connections</span><span>✓ Code, images & PDF guide</span><span>✓ Safety review before publishing</span></div></div><form id="demoForm"><label>Project name<input required maxlength="80" placeholder="e.g. Smart plant monitor"></label><label>Short description<textarea required maxlength="400" rows="3" placeholder="What does your build do?"></textarea></label><div class="two"><label>Category<select><option>Arduino</option><option>ESP32</option><option>Robotics</option><option>DIY Electronics</option></select></label><label>Difficulty<select><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label></div><label class="upload-label">Attachments <span>Shown as a planned feature</span><input type="text" disabled placeholder="File uploads activate after secure backend setup"></label><button class="btn primary" type="submit">Preview submission <b>↗</b></button><p id="formMessage" class="form-message">Demo only — nothing is sent or stored.</p></form></div></section>
 <section class="founder" id="founder"><div class="founder-mark">PH</div><div><div class="eyebrow">THE PERSON BEHIND THE PLATFORM</div><h2>Created by <em>Yatharth Singh.</em></h2><p>Founder of ProjectHUB-N • Arduino & Robotics enthusiast • Building a community for curious makers in India.</p></div><span class="india-mark">🇮🇳</span></section>
 
