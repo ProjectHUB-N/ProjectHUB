@@ -302,7 +302,10 @@
     addMine.addEventListener('click', () => {
       mine++;
       localStorage.setItem('phn-my-projects', String(mine));
-
+/* ProjectHUB-N Component Search Fix */
+.component-grid article[hidden] {
+  display: none !important;
+}
       if (mineEl) mineEl.textContent = String(mine);
     });
   }
