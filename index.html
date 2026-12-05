@@ -1,123 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ProjectHub — beginner-friendly Arduino, ESP32, robotics and DIY electronics projects with circuit connections, code and downloadable guides.">
-  <meta name="keywords" content="Arduino projects, ESP32 projects, robotics, circuit diagrams, electronics tutorials, DIY electronics">
-  <meta name="author" content="ProjectHub">
-  <meta name="theme-color" content="#ffffff">
-  <title>ProjectHub — Build Something Awesome</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b25"><meta name="description" content="ProjectHUB-N — India's maker universe. Explore Arduino, ESP32, robotics and DIY builds.">
+<meta name="author" content="Yatharth Singh"><title>ProjectHUB-N — Socho. Jodo. Banao. Dikhao.</title>
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="ProjectHub home">
-      <span class="brand-mark">P<span>H</span></span>
-      <span>Project<span class="brand-light">Hub</span></span>
-    </a>
-    <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#projects">Projects</a><a href="#categories">Categories</a><a href="#how-it-works">How it works</a>
-    </nav>
-    <a class="button button-dark header-cta" href="#submit">Submit a project <span>↗</span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
-  </header>
+<div class="announcement">🇮🇳 MADE FOR INDIA'S NEXT GENERATION OF MAKERS <span>•</span> BUILD SOMETHING REAL</div>
+<header class="nav"><a class="logo" href="#"><span class="logo-mark">P<span>H</span></span><span>ProjectHUB-N</span></a><nav id="navlinks"><a href="#discover">Projects</a><a href="#academy">Academy</a><a href="#components">Components</a><a href="#zones">Age zones</a><a href="#hubbot">HUB-BOT</a><a href="#dashboard">My progress</a><a href="#community">Community</a><a href="#creator">Creators</a></nav><a class="nav-cta" href="#publish">Publish a build <b>↗</b></a><button class="menu" id="menu" aria-label="Toggle navigation">☰</button></header>
+<main>
+<section class="hero">
+<div class="hero-copy"><div class="kicker"><i></i> INDIA'S MAKER UNIVERSE</div><h1>Ideas ko sirf<br>socho mat.<br><em>Build karo.</em></h1><p>A home for curious minds, circuit lovers, robot builders and desi jugaad legends. Learn it. Make it. Share it with the world.</p><div class="actions"><a class="btn primary" href="#discover">Explore builds <b>↗</b></a><a class="btn ghost" href="#community">Enter Inventor Darbar <span>→</span></a></div><div class="hero-note"><span class="spark">✳</span> From first LED blink to full-on robot builds.</div></div>
+<div class="hero-visual"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="board"><div class="board-head"><span>PH / MAKER-BOARD 001</span><span class="status">● POWER ON</span></div><div class="chip"><span>PROJECT</span><strong>HUB</strong><small>INDIA • EST. 2026</small></div><div class="pins"></div><div class="trace t1"></div><div class="trace t2"></div><div class="led l1"></div><div class="led l2"></div><div class="board-foot"><span>SOCHO</span><span>JODO</span><span>BANAO</span></div></div><div class="float-tag tag-one">⚡ Desi innovation</div><div class="float-tag tag-two">⌘ Arduino • ESP32 • Robotics</div><div class="float-tag tag-three">✳ Jugaad approved*</div></div>
+<div class="scroll-hint">SCROLL TO EXPLORE <span>↓</span></div></section>
+<section class="ticker"><div>JUGAAD JUNCTION <b>✳</b> CIRCUIT KA CHAKKAR <b>✳</b> ROBO-RAASTA <b>✳</b> CODE KA ADDA <b>✳</b> INVENTOR DARBAR <b>✳</b> JUGAAD JUNCTION <b>✳</b></div></section>
+<section class="section" id="discover"><div class="section-top"><div><div class="eyebrow">THE BUILD LIBRARY</div><h2>Pick an idea.<br><em>Make it yours.</em></h2></div><p>Real projects, useful guides and a little bit of mad-scientist energy. Start wherever curiosity takes you.</p></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search Arduino, ESP32, robot..."><select id="filter"><option value="All">All builds</option><option>Arduino</option><option>ESP32</option><option>Robotics</option><option>LED & Display</option><option>DIY Gadgets</option></select></div>
+<div class="cards" id="cards">
+<article class="project" data-category="Arduino"><div class="project-art art-led"><span>01 / START HERE</span><div class="led-graphic">✳</div><small>ARDUINO UNO</small></div><div class="project-info"><div class="meta"><span>ARDUINO</span><span class="level">BEGINNER</span></div><h3>LED Blink Starter</h3><p>Your first circuit. Learn digital output with one LED and a resistor.</p><a href="arduino-led-blink.pdf" download>Download PDF guide ↗</a></div></article>
+<article class="project" data-category="Arduino"><div class="project-art art-sonar"><span>02 / SENSORS</span><div class="sonar">◎</div><small>HC-SR04 • UNO</small></div><div class="project-info"><div class="meta"><span>ARDUINO</span><span class="level">BEGINNER</span></div><h3>Ultrasonic Distance Meter</h3><p>Measure distance with sound pulses and a simple serial readout.</p><a href="ultrasonic-distance.pdf" download>Download PDF guide ↗</a></div></article>
+<article class="project" data-category="ESP32"><div class="project-art art-esp"><span>03 / CONNECTED</span><div class="esp-chip">ESP<span>32</span></div><small>WI-FI • WEB CONTROL</small></div><div class="project-info"><div class="meta"><span>ESP32</span><span class="level mid">INTERMEDIATE</span></div><h3>ESP32 Web LED Control</h3><p>Switch an LED from a browser using your local Wi-Fi network.</p><a href="esp32-web-led.pdf" download>Download PDF guide ↗</a></div></article>
+<article class="project" data-category="Robotics"><div class="project-art art-robo"><span>04 / MOVEMENT</span><div class="robot">🤖</div><small>ARDUINO • MOTOR DRIVER</small></div><div class="project-info"><div class="meta"><span>ROBOTICS</span><span class="level mid">INTERMEDIATE</span></div><h3>Robot Motor Starter</h3><p>Understand motor-driver connections before building a moving robot.</p><a href="robot-motor-starter.pdf" download>Download PDF guide ↗</a></div></article>
+<article class="project" data-category="LED & Display"><div class="project-art art-rgb"><span>05 / LIGHT LAB</span><div class="rgb-orb"></div><small>RGB • PWM</small></div><div class="project-info"><div class="meta"><span>LED & DISPLAY</span><span class="level">BEGINNER</span></div><h3>RGB Colour Mixer</h3><p>Mix red, green and blue channels to create your own colours.</p><a href="rgb-led-mixer.pdf" download>Download PDF guide ↗</a></div></article>
+<article class="project" data-category="DIY Gadgets"><div class="project-art art-touch"><span>06 / TOUCH LAB</span><div class="touch">◉</div><small>TTP223 • NANO</small></div><div class="project-info"><div class="meta"><span>DIY GADGETS</span><span class="level">BEGINNER</span></div><h3>Touch-Sensitive Lamp</h3><p>Make a lamp toggle with a touch sensor and a microcontroller.</p><a href="touch-lamp.pdf" download>Download PDF guide ↗</a></div></article>
+</div><p class="no-results" id="none" hidden>No builds found. Try another search.</p></section>
+<section class="zones" id="zones"><div class="section"><div class="eyebrow">FIND YOUR CREW</div><div class="section-top"><h2>Every age.<br><em>Every kind of maker.</em></h2><p>Pick a zone that matches your experience. Learn at your pace, stay curious and build safely.</p></div><div class="zone-grid"><article><span>08—12</span><div>🧩</div><h3>Tiny Tinkerers</h3><p>First experiments, simple circuits and playful discovery.</p></article><article><span>13—15</span><div>⚡</div><h3>Circuit Ninjas</h3><p>Arduino basics, sensors, LEDs and clever mini builds.</p></article><article><span>16—18</span><div>🤖</div><h3>Robo Rebels</h3><p>Robotics, ESP32, coding and bigger prototypes.</p></article><article><span>18+</span><div>🚀</div><h3>Desi Innovators</h3><p>Advanced builds, experiments and community collaboration.</p></article></div><p class="safety-note">Age zones are learning guides, not identity checks. Younger makers should build with an adult's guidance where needed.</p></div></section>
+<section class="manifesto"><div class="manifesto-inner"><div class="eyebrow">THE PROJECTHUB-N SPIRIT</div><h2>Jugaad is the spark.<br><em>Engineering is the journey.</em></h2><p>From a tiny room in India to ideas that can travel anywhere. No gatekeeping. No show-off. Just learn, build, test, improve and share.</p><div class="manifesto-stamp">MADE WITH<br><b>INDIAN</b><br>INGENUITY ✳</div></div></section>
+<section class="section community" id="community"><div class="section-top"><div><div class="eyebrow">COMMUNITY • COMING TO LIFE</div><h2>Welcome to<br><em>Inventor Darbar.</em></h2></div><p>A place where makers can present their work, explain how it works and help others learn from the process.</p></div><div class="community-grid"><div class="community-feature"><span class="feature-icon">✳</span><h3>Show-Build, not show-off.</h3><p>Publish your project story with components, wiring, code, photos and a clear build guide.</p><a class="btn primary" href="#publish">Prepare a project <b>↗</b></a></div><div class="community-list"><div><b>01</b><span><strong>Maker profiles</strong><small>Your builds, your learning journey</small></span>↗</div><div><b>02</b><span><strong>Project pages</strong><small>Parts, pins, code and instructions</small></span>↗</div><div><b>03</b><span><strong>Community review</strong><small>Uploads reviewed before public listing</small></span>↗</div><div><b>04</b><span><strong>Report & moderation</strong><small>Safer sharing for every maker</small></span>↗</div></div></div><p class="demo-warning">Preview note: account creation, file uploads, public profiles and moderator approval need a secure backend. This preview does not collect or publish user data.</p></section>
+<section class="publish" id="publish"><div class="section publish-inner"><div><div class="eyebrow">YOUR BUILD DESERVES A STORY</div><h2>Made something?<br><em>Bring it to the Darbar.</em></h2><p>Here's the project information the future publishing flow will ask for. This demo form stays in your browser and does not upload anything.</p><div class="publish-points"><span>✓ Project details & age zone</span><span>✓ Components & pin connections</span><span>✓ Code, images & PDF guide</span><span>✓ Safety review before publishing</span></div></div><form id="demoForm"><label>Project name<input required maxlength="80" placeholder="e.g. Smart plant monitor"></label><label>Short description<textarea required maxlength="400" rows="3" placeholder="What does your build do?"></textarea></label><div class="two"><label>Category<select><option>Arduino</option><option>ESP32</option><option>Robotics</option><option>DIY Electronics</option></select></label><label>Difficulty<select><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label></div><label class="upload-label">Attachments <span>Shown as a planned feature</span><input type="text" disabled placeholder="File uploads activate after secure backend setup"></label><button class="btn primary" type="submit">Preview submission <b>↗</b></button><p id="formMessage" class="form-message">Demo only — nothing is sent or stored.</p></form></div></section>
+<section class="founder" id="founder"><div class="founder-mark">PH</div><div><div class="eyebrow">THE PERSON BEHIND THE PLATFORM</div><h2>Created by <em>Yatharth Singh.</em></h2><p>Founder of ProjectHUB-N • Arduino & Robotics enthusiast • Building a community for curious makers in India.</p></div><span class="india-mark">🇮🇳</span></section>
 
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse"></span> THE DIY ELECTRONICS LIBRARY</div>
-        <h1>Ideas into circuits.<br><span>Circuits into reality.</span></h1>
-        <p class="hero-text">Explore practical Arduino, ESP32 and robotics projects. Get clear connections, working code and guides that help you build with confidence.</p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#projects">Explore projects <span>→</span></a>
-          <a class="text-link" href="#how-it-works">How ProjectHub works <span>↗</span></a>
-        </div>
-        <div class="hero-proof"><div class="avatar-stack"><i>⚡</i><i>⌘</i><i>◉</i></div><span>Learn • Build • Share</span></div>
-      </div>
-      <div class="hero-art" aria-label="Illustration of an electronics development board">
-        <div class="art-glow"></div>
-        <div class="art-card">
-          <div class="art-top"><span>PROJECT / 001</span><span class="live-dot">● LIVE IDEAS</span></div>
-          <svg viewBox="0 0 520 360" role="img" aria-label="Stylized microcontroller board illustration">
-            <defs><linearGradient id="board" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#202a35"/><stop offset="1" stop-color="#111820"/></linearGradient><linearGradient id="chip" x1="0" x2="1"><stop stop-color="#dce7e8"/><stop offset="1" stop-color="#8ea1a5"/></linearGradient></defs>
-            <g fill="none" stroke="#9caeb2" stroke-width="2" opacity=".55"><path d="M55 85h80v40h55m-135 95h95v-50h65m210-85h-75v45h-55m130 115h-90v-55h-65"/><path d="M90 45v40m0 135v65m335-200v-40m0 240v-50"/></g>
-            <rect x="65" y="48" width="390" height="264" rx="24" fill="url(#board)" stroke="#63777c" stroke-width="3"/>
-            <rect x="95" y="77" width="330" height="205" rx="12" fill="#26343b" stroke="#51676c"/>
-            <rect x="192" y="126" width="136" height="108" rx="8" fill="url(#chip)" stroke="#d9e7e5" stroke-width="2"/>
-            <text x="260" y="169" text-anchor="middle" font-size="16" font-weight="700" fill="#24333a">MICRO</text><text x="260" y="191" text-anchor="middle" font-size="13" fill="#24333a">CONTROLLER</text>
-            <g fill="#d5dfd8"><circle cx="120" cy="101" r="6"/><circle cx="400" cy="101" r="6"/><circle cx="120" cy="258" r="6"/><circle cx="400" cy="258" r="6"/></g>
-            <g fill="#9fb4b6"><rect x="108" y="55" width="18" height="14" rx="3"/><rect x="138" y="55" width="18" height="14" rx="3"/><rect x="168" y="55" width="18" height="14" rx="3"/><rect x="198" y="55" width="18" height="14" rx="3"/><rect x="228" y="55" width="18" height="14" rx="3"/><rect x="258" y="55" width="18" height="14" rx="3"/><rect x="288" y="55" width="18" height="14" rx="3"/><rect x="318" y="55" width="18" height="14" rx="3"/><rect x="348" y="55" width="18" height="14" rx="3"/></g>
-            <g fill="#d5dfd8"><rect x="108" y="291" width="18" height="14" rx="3"/><rect x="138" y="291" width="18" height="14" rx="3"/><rect x="168" y="291" width="18" height="14" rx="3"/><rect x="198" y="291" width="18" height="14" rx="3"/><rect x="228" y="291" width="18" height="14" rx="3"/><rect x="258" y="291" width="18" height="14" rx="3"/><rect x="288" y="291" width="18" height="14" rx="3"/><rect x="318" y="291" width="18" height="14" rx="3"/><rect x="348" y="291" width="18" height="14" rx="3"/></g>
-            <circle cx="158" cy="158" r="18" fill="#e8f1ed" stroke="#8ea7a1" stroke-width="4"/><circle cx="364" cy="210" r="22" fill="#1c252d" stroke="#91a6a5" stroke-width="3"/>
-            <path d="M155 158h-30m239 52h-24" stroke="#d1e5d8" stroke-width="3"/>
-            <circle cx="365" cy="110" r="8" fill="#a6e3c0"/><circle cx="390" cy="110" r="8" fill="#f2c879"/>
-          </svg>
-          <div class="art-bottom"><span>MAKE IT YOURSELF</span><span>01 — 06</span></div>
-        </div>
-        <div class="floating-tag tag-top">⌁ Circuit diagrams</div><div class="floating-tag tag-bottom">{" "} </> Copy-ready code</div>
-      </div>
-    </section>
-
-    <section class="stats-row" aria-label="ProjectHub highlights">
-      <div><strong>01</strong><span>Clear connections</span></div><div><strong>02</strong><span>Copy-ready code</span></div><div><strong>03</strong><span>Beginner friendly</span></div><div><strong>04</strong><span>Community ideas</span></div>
-    </section>
-
-    <section class="section categories-section" id="categories">
-      <div class="section-heading"><div><div class="eyebrow">BROWSE BY INTEREST</div><h2>Find your next <span>build.</span></h2></div><p>Start with a board, follow a curiosity, and make something useful.</p></div>
-      <div class="category-grid" id="categoryGrid">
-        <button class="category-card active" data-category="All"><span class="category-icon">⌘</span><span><b>All projects</b><small>Explore everything</small></span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="Arduino"><span class="category-icon">◉</span><span><b>Arduino</b><small>Boards & sensors</small></span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="ESP32"><span class="category-icon">⌁</span><span><b>ESP32</b><small>Wi-Fi, Bluetooth & IoT</small></span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="Robotics"><span class="category-icon">⚙</span><span><b>Robotics</b><small>Moving machines</small></span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="LED & Display"><span class="category-icon">▦</span><span><b>LED & Display</b><small>Light up an idea</small></span><span class="category-arrow">↗</span></button>
-        <button class="category-card" data-category="DIY Gadgets"><span class="category-icon">✳</span><span><b>DIY gadgets</b><small>Useful little builds</small></span><span class="category-arrow">↗</span></button>
-      </div>
-    </section>
-
-    <section class="section projects-section" id="projects">
-      <div class="section-heading projects-heading"><div><div class="eyebrow">THE PROJECT LIBRARY</div><h2>Make something <span>real.</span></h2></div><span class="project-count" id="projectCount">6 PROJECTS</span></div>
-      <div class="filters">
-        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search projects, boards or components..." aria-label="Search projects"></label>
-        <label class="select-wrap"><span class="sr-only">Difficulty</span><select id="levelFilter"><option value="All">All levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></label>
-      </div>
-      <div class="project-grid" id="projectGrid"></div>
-      <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>No projects found</h3><p>Try another search or change the filters.</p><button class="text-link" id="clearFilters">Clear filters ↗</button></div>
-    </section>
-
-    <section class="how-section" id="how-it-works">
-      <div class="section how-inner">
-        <div><div class="eyebrow">BUILT FOR MAKERS</div><h2>Less guessing.<br><span>More making.</span></h2><p>Each guide is designed to take you from a parts list to a working prototype, one clear step at a time.</p><a href="#projects" class="button button-dark">Pick a project <span>→</span></a></div>
-        <div class="steps">
-          <article><span>01</span><div><h3>Choose a project</h3><p>Filter by category and difficulty to find a build that suits your experience.</p></div></article>
-          <article><span>02</span><div><h3>Connect the circuit</h3><p>Follow the component list and pin-to-pin wiring guide before powering up.</p></div></article>
-          <article><span>03</span><div><h3>Upload & experiment</h3><p>Copy the code, test your build, and use troubleshooting notes if needed.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section submit-section" id="submit">
-      <div class="submit-card">
-        <div><div class="eyebrow">COMMUNITY CONTRIBUTIONS</div><h2>Built something cool?</h2><p>Share your project idea with the ProjectHub community. This starter version prepares a project submission file you can send to the site owner.</p></div>
-        <form id="submitForm" class="submit-form">
-          <label>Your name<input name="name" required maxlength="60" placeholder="e.g. Alex"></label>
-          <label>Project title<input name="title" required maxlength="90" placeholder="e.g. Smart plant monitor"></label>
-          <label>Category<select name="category" required><option value="">Choose category</option><option>Arduino</option><option>ESP32</option><option>Robotics</option><option>LED & Display</option><option>DIY Gadgets</option></select></label>
-          <label>Short description<textarea name="description" required maxlength="600" rows="3" placeholder="What does it do? Which board does it use?"></textarea></label>
-          <button class="button button-dark" type="submit">Prepare submission <span>↗</span></button>
-          <p class="form-note" id="formNote" aria-live="polite">Your submission is downloaded as a JSON file; it is not uploaded to a server.</p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">P<span>H</span></span><span>Project<span class="brand-light">Hub</span></span></a><span>Made for curious minds. © <span id="year"></span> ProjectHub</span><a href="#top">Back to top ↑</a></footer>
-
-  <dialog id="projectDialog" class="project-dialog">
-    <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
-    <div id="dialogContent"></div>
-  </dialog>
-  <script src="script.js"></script>
-</body>
-</html>
+<section class="section academy" id="academy"><div class="section-top"><div><div class="eyebrow">PROJECTHUB-N ACADEMY</div><h2>Learn it.<br><em>See it come alive.</em></h2></div><p>Short, friendly lessons for curious makers. Start with concepts, explore a simulation, then test what you learned.</p></div>
+<div class="academy-grid">
+<article class="academy-card"><span class="academy-icon">⚡</span><h3>Build animation lab</h3><p>Watch a project come together as its parts appear one by one.</p><div class="build-stage" id="buildStage"><div class="build-part" data-step="1">Board</div><div class="build-part" data-step="2">LED</div><div class="build-part" data-step="3">Resistor</div><div class="build-part" data-step="4">Circuit ready</div></div><div class="build-controls"><button class="btn primary" id="buildPlay" type="button">Play assembly ↗</button><span id="buildStatus">Ready to explore</span></div></article>
+<article class="academy-card"><span class="academy-icon">🧠</span><h3>Learn by doing</h3><p>Small lessons, quick checks and beginner-friendly explanations.</p><div class="lesson-list"><button type="button" data-lesson="electricity">01 · Electricity basics <b>Start →</b></button><button type="button" data-lesson="arduino">02 · What is Arduino? <b>Start →</b></button><button type="button" data-lesson="sensors">03 · Sensors around us <b>Start →</b></button><button type="button" data-lesson="safety">04 · Workshop safety <b>Start →</b></button></div><p class="lesson-output" id="lessonOutput" aria-live="polite">Choose a lesson to see its quick explanation here.</p></article>
+<article class="academy-card"><span class="academy-icon">🛡️</span><h3>Soldering concepts studio</h3><p>Understand what soldering is, recognise common tools and compare example joints through visual learning.</p><ul class="clean-list"><li>What soldering means and where it is used</li><li>Identify tools and common PCB terms</li><li>Good vs. poor joint visual examples</li><li>Heat, fumes and supervision awareness</li></ul><div class="safety-banner">Learning simulator only. Any real workshop activity needs suitable adult supervision and safety equipment.</div></article>
+</div></section>
+<section class="section component-section" id="components"><div class="section-top"><div><div class="eyebrow">THE COMPONENT LIBRARY</div><h2>Know your<br><em>building blocks.</em></h2></div><p>Look up what a part does, where you may find it and what to learn next.</p></div><input class="component-search" id="componentSearch" type="search" placeholder="Find resistor, sensor, motor..." aria-label="Search components"><div class="component-grid" id="componentGrid">
+<article data-name="resistor"><b>Resistor</b><span>Limits current in a circuit.</span><small>LED circuits · signal networks</small></article><article data-name="capacitor"><b>Capacitor</b><span>Stores and releases electrical energy.</span><small>Filtering · smoothing · timing</small></article><article data-name="led"><b>LED</b><span>Produces light when used correctly.</span><small>Status indicators · displays</small></article><article data-name="diode"><b>Diode</b><span>Allows current mainly in one direction.</span><small>Protection · rectifier circuits</small></article><article data-name="transistor"><b>Transistor</b><span>Can act as an electronic switch or amplifier.</span><small>Control · signal circuits</small></article><article data-name="relay"><b>Relay</b><span>An electrically controlled switch.</span><small>Control systems · automation</small></article><article data-name="sensor"><b>Sensor</b><span>Detects a change in the environment.</span><small>Robots · alarms · monitoring</small></article><article data-name="integrated circuit"><b>Integrated circuit (IC)</b><span>Many electronic functions in one chip.</span><small>Controllers · timers · processors</small></article><article data-name="motor driver"><b>Motor driver</b><span>Helps a controller manage a motor.</span><small>Robot cars · moving builds</small></article><article data-name="microcontroller"><b>Microcontroller</b><span>A small computer that runs a program.</span><small>Arduino · ESP32 · smart devices</small></article></div></section>
+<section class="section hubbot-section" id="hubbot"><div class="section-top"><div><div class="eyebrow">HUB-BOT • LEARNING HELPER</div><h2>Ask. Explore.<br><em>Understand.</em></h2></div><p>A free, built-in electronics helper for common beginner questions. It uses a curated offline knowledge base in this version.</p></div><div class="hubbot"><div class="bot-head"><span>✳ HUB-BOT</span><span class="bot-free">FREE LEARNING MODE</span></div><div class="bot-chat" id="botChat" aria-live="polite"><p class="bot-answer"><b>HUB-BOT:</b> Namaste maker! Ask me about Arduino, ESP32, LEDs, resistors, sensors or robotics.</p></div><form id="botForm"><input id="botQuestion" maxlength="180" placeholder="e.g. What does a resistor do?" required><button class="btn primary" type="submit">Ask ↗</button></form><small>Educational answers only. It is not a live generative AI service and does not send your questions to a server.</small></div></section>
+<section class="section dashboard-section" id="dashboard"><div class="section-top"><div><div class="eyebrow">YOUR MAKER CORNER</div><h2>Progress that<br><em>belongs to you.</em></h2></div><p>Track your own learning session and projects on this device. No hidden monitoring and no account required for this demo.</p></div><div class="dashboard-grid"><article class="stat-card"><small>PROJECTS IN THIS LIBRARY</small><strong id="projectCount">06</strong><span>Sample project cards currently shown</span></article><article class="stat-card"><small>YOUR LEARNING TIMER</small><strong id="studyTime">00:00</strong><span id="timerState">Timer is stopped</span><div class="timer-actions"><button class="btn primary" id="timerStart" type="button">Start</button><button class="btn ghost" id="timerStop" type="button">Stop</button><button class="btn ghost" id="timerReset" type="button">Reset</button></div></article><article class="stat-card"><small>YOUR PROJECT PORTFOLIO</small><strong id="myProjectCount">0</strong><span>Projects you mark as created on this device</span><button class="btn ghost" id="addMyProject" type="button">＋ Add my project</button></article></div><p class="privacy-note">Timer and personal project count are stored only in this browser on this device. You can reset them any time. This is not a background screen-time tracker.</p></section>
+<section class="section creator-section" id="creator"><div class="section-top"><div><div class="eyebrow">CREATOR MITRA</div><h2>Good ideas deserve<br><em>good reach.</em></h2></div><p>A free creator showcase for educational electronics and maker videos. Featured content is curated; free promotion is not guaranteed.</p></div><div class="creator-grid"><div><span class="creator-mark">▶</span><h3>For YouTube makers</h3><p>Share an educational video, explain a project and help beginners understand the science behind it.</p></div><div><span class="creator-mark">✳</span><h3>For learners</h3><p>Discover creator tutorials alongside related components, concepts and project guides.</p></div><div><span class="creator-mark">🇮🇳</span><h3>Made for the maker community</h3><p>Free community features, clear credit and a review process before public listing.</p></div></div><p class="privacy-note">Creator submissions and public profiles will activate only after secure submission, consent and moderation systems are ready. Never publish private contact details.</p></section>
+</main><footer><a class="logo" href="#"><span class="logo-mark">P<span>H</span></span><span>ProjectHUB-N</span></a><span>Socho. Jodo. Banao. Dikhao.</span><span>© 2026 ProjectHUB-N • India</span></footer>
+<script src="script.js"></script></body></html>
